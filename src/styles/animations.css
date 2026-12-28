@@ -1,0 +1,158 @@
+/* ==========================================================================
+ * 卧底派对 (undercover-party) — Lightweight Pure-CSS Animations
+ * Zero runtime overhead; strictly respects prefers-reduced-motion
+ * ========================================================================== */
+
+@keyframes party-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes party-card-deal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94) rotate(-2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes party-speaker-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 77, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 184, 77, 0);
+  }
+}
+
+@keyframes party-stamp-out {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes party-violation-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes party-typing-dot {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes party-timer-urgent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes party-float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes party-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animation Utility Classes */
+.anim-fade-up {
+  animation: party-fade-up var(--dur-base) var(--ease-spring) both;
+}
+
+.anim-card-deal {
+  animation: party-card-deal var(--dur-slow) var(--ease-bounce) both;
+}
+
+.anim-speaker-pulse {
+  animation: party-speaker-pulse 1.8s ease-in-out infinite;
+}
+
+.anim-stamp-out {
+  animation: party-stamp-out 360ms var(--ease-bounce) both;
+}
+
+.anim-violation-shake {
+  animation: party-violation-shake 360ms ease-in-out both;
+}
+
+.anim-timer-urgent {
+  animation: party-timer-urgent 0.8s ease-in-out infinite;
+}
+
+.anim-float-gentle {
+  animation: party-float-gentle 3.4s ease-in-out infinite;
+}
+
+.anim-pop-in {
+  animation: party-pop-in var(--dur-base) var(--ease-bounce) both;
+}
+
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: party-typing-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+/* Reduced Motion Guarantee (CONTRACT / Hard Rule #5) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

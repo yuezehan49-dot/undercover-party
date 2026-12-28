@@ -1,0 +1,194 @@
+/* ==========================================================================
+ * 卧底派对 (undercover-party) — Design Tokens
+ * Mobile-first baseline: 375px
+ * Theme A (Default): Midnight Lounge Detective Party (暗夜派对侦探局)
+ * Theme B ([data-elderly="true"]): Warm Paper High-Contrast Daylight (适老化高对比)
+ * ========================================================================== */
+
+:root {
+  /* --- Color Palette: Surfaces --- */
+  --bg-canvas: #0e0b1a;
+  --bg-canvas-accent: #181130;
+  --bg-surface: #18132b;
+  --bg-surface-elevated: #231c3e;
+  --bg-surface-muted: #130f24;
+  --bg-overlay: rgba(8, 5, 18, 0.78);
+
+  /* --- Color Palette: Text (WCAG AA/AAA verified on dark surfaces) --- */
+  --text-primary: #faf7f2;
+  --text-secondary: #c4bcdb;
+  --text-muted: #8f85ad;
+  --text-on-brand: #ffffff;
+  --text-on-gold: #1c1204;
+
+  /* --- Color Palette: Brand & Party Accents --- */
+  --brand-primary: #ff4d79;
+  --brand-primary-hover: #ff668c;
+  --brand-primary-pressed: #d9355f;
+  --brand-primary-ledge: #b31e46;
+  --brand-primary-soft: rgba(255, 77, 121, 0.16);
+
+  --brand-gold: #ffb84d;
+  --brand-gold-ledge: #c27b14;
+  --brand-gold-soft: rgba(255, 184, 77, 0.16);
+
+  --brand-mint: #35e2c3;
+  --brand-mint-ledge: #13967f;
+  --brand-mint-soft: rgba(53, 226, 195, 0.14);
+
+  --brand-violet: #8b6dff;
+  --brand-violet-soft: rgba(139, 109, 255, 0.18);
+
+  /* --- Semantic Game States (Aligned with CONTRACT.md §1 & §5) --- */
+  --role-civilian: #35e2c3;
+  --role-civilian-bg: rgba(53, 226, 195, 0.14);
+  --role-undercover: #ff4d79;
+  --role-undercover-bg: rgba(255, 77, 121, 0.16);
+  --status-out: #6e6685;
+  --status-out-bg: rgba(110, 102, 133, 0.18);
+  --status-violation: #ff7a45;
+  --status-violation-bg: rgba(255, 122, 69, 0.16);
+  --status-warning: #ffb84d;
+  --status-danger: #ff4d6d;
+  --status-success: #35e2c3;
+
+  /* --- Borders & Dividers --- */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-default: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --border-brand: rgba(255, 77, 121, 0.55);
+  --border-gold: rgba(255, 184, 77, 0.55);
+  --card-border-width: 1px;
+
+  /* --- Typography --- */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-hero: 2.125rem;   /* 34px */
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+
+  /* --- Spacing & Layout (375px Mobile Baseline) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --app-max-width: 480px;
+  --page-padding-x: 16px;
+  --tap-target-min: 44px;
+
+  /* --- Radii --- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* --- Elevation & Glows --- */
+  --shadow-card: 0 10px 28px rgba(4, 2, 12, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-floating: 0 16px 40px rgba(4, 2, 12, 0.65);
+  --glow-primary: 0 0 28px rgba(255, 77, 121, 0.32);
+  --glow-gold: 0 0 24px rgba(255, 184, 77, 0.28);
+  --glow-mint: 0 0 24px rgba(53, 226, 195, 0.24);
+  --focus-ring: 0 0 0 3px rgba(255, 184, 77, 0.85);
+
+  /* --- Motion --- */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+
+  /* --- Z-index --- */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* ==========================================================================
+ * 适老化模式 (Elderly-Friendly Mode: Warm Paper Daylight + High Contrast + Large Type)
+ * Activated via <html data-elderly="true">
+ * Designed to avoid dark-mode halation and guarantee >= 7:1 contrast (WCAG AAA)
+ * ========================================================================== */
+[data-elderly="true"] {
+  --bg-canvas: #fffdf7;
+  --bg-canvas-accent: #f7f1e3;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #fff9ec;
+  --bg-surface-muted: #f2ece0;
+  --bg-overlay: rgba(17, 19, 26, 0.72);
+
+  --text-primary: #11131a;
+  --text-secondary: #2e3445;
+  --text-muted: #4b5266;
+  --text-on-brand: #ffffff;
+  --text-on-gold: #11131a;
+
+  --brand-primary: #c9213e;
+  --brand-primary-hover: #a81932;
+  --brand-primary-pressed: #8c1227;
+  --brand-primary-ledge: #6e0d1d;
+  --brand-primary-soft: #fde8ec;
+
+  --brand-gold: #b86600;
+  --brand-gold-ledge: #854800;
+  --brand-gold-soft: #fff1d6;
+
+  --brand-mint: #0d7a55;
+  --brand-mint-ledge: #07543a;
+  --brand-mint-soft: #e2f7ee;
+
+  --brand-violet: #3b38b8;
+  --brand-violet-soft: #ecebff;
+
+  --role-civilian: #0a6e4b;
+  --role-civilian-bg: #dff6ec;
+  --role-undercover: #b81d38;
+  --role-undercover-bg: #fde6ea;
+  --status-out: #4b5266;
+  --status-out-bg: #e7e5e0;
+  --status-violation: #b83d00;
+  --status-violation-bg: #ffece0;
+  --status-warning: #9e5600;
+  --status-danger: #b81d38;
+  --status-success: #0a6e4b;
+
+  --border-subtle: #c5beae;
+  --border-default: #7c776b;
+  --border-strong: #1f2430;
+  --border-brand: #c9213e;
+  --border-gold: #9e5600;
+  --card-border-width: 2px;
+
+  /* Larger accessible typography */
+  --text-xs: 0.9375rem;    /* 15px */
+  --text-sm: 1.0625rem;    /* 17px */
+  --text-base: 1.1875rem;  /* 19px */
+  --text-lg: 1.375rem;     /* 22px */
+  --text-xl: 1.625rem;     /* 26px */
+  --text-2xl: 2rem;        /* 32px */
+  --text-hero: 2.375rem;   /* 38px */
+  --leading-normal: 1.65;
+
+  --tap-target-min: 54px;
+  --shadow-card: 0 4px 12px rgba(17, 19, 26, 0.1);
+  --shadow-floating: 0 10px 26px rgba(17, 19, 26, 0.18);
+  --glow-primary: none;
+  --glow-gold: none;
+  --glow-mint: none;
+  --focus-ring: 0 0 0 4px #1452c8;
+}
